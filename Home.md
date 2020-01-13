@@ -499,6 +499,14 @@ console.log(student.hasOwnProperty('name')); // true
 console.log(student.__proto__ === Object.prototype); // true
 console.log(Object.prototype.hasOwnProperty('hasOwnProperty')); // true
 ```
+// https://poiemaweb.com/js-prototype  
+
+  
+#### 객체 생성 방법은 3가지가 있다.  
+
+- 객체 리터럴
+- 생성자 함수
+- Object() 생성자 함수
 
 #### 리터널 생성자로 객체 생성  
 ```javascript
