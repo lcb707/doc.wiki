@@ -526,14 +526,6 @@ console.log(Function.prototype.__proto__ === Object.prototype); // ④ true
 #### Object.create를 이용하여 상속
 
 ```javascript
-Object.create(User.prototype, {
-  foo: {
-    configurable: false,
-    enumerable: true,
-    value: 'I am Foo!',
-  }
-});
-
 function SuperClass (name) {
   this.name = name;
 }
