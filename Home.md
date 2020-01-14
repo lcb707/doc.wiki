@@ -557,7 +557,23 @@ Function.prototype.call 메소드는 호출된 함수의 실행 컨텍스트를 
 
   https://evan-moon.github.io/2019/10/27/inheritance-with-prototype/  
   https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain  
-  
+  -------------------------------------  
+```javascripit
+function Animal () {
+    this.name = "없어요"
+}
+Animal.prototype.getName = function () {
+    console.log(this.name);
+}
+
+function Dog () { }
+Dog.prototype = new Animal();
+
+var myDog = new Dog();
+console.dir(myDog);
+```
+https://beomy.tistory.com/3  
+
 ## map, reduce, filter  
 ### map
 #### arr.map((currentValue, index , array) => { return 요소 });  
