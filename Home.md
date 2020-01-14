@@ -546,18 +546,9 @@ const evan = new SubClass('Evan');
 ``` 
  - evan -> SubClass.prototype -> SuperClass.prototype으로 이어지는 프로토타입 체인
   
-  SuperClass.call(this)  
-Function.prototype.call 메소드는 호출된 함수의 실행 컨텍스트를 첫 번째 인자로 받은 녀석으로 변경한다.  
-
-  SubClass.prototype 변경  
- Object.create 메소드를 사용하여 SuperClass.prototype 객체를 원본 객체로 하는 새로운 객체를 생성하고, 이 객체를 SubClass의 프로토타입 객체로 할당해준다.  
-
- SubClass.prorotype.constructor 변경   
-  새롭게 생성한 자식 생성자 함수의 프로토타입 객체의 constructor 프로퍼티는 여전히 부모 생성자 함수인 SuperClass를 참조하고 있다.  
-
   https://evan-moon.github.io/2019/10/27/inheritance-with-prototype/  
-  https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain  
-  -------------------------------------  
+  https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain  \
+  
 ```javascripit
 function Animal () {
     this.name = "없어요"
