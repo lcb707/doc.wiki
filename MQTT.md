@@ -11,15 +11,15 @@ MQTT 란 Message Queuing Telemetry transport 의 약자로 최소한의 전력�
 
 MQTT는 발행/구독의 메시지 큐로 일반적인 구조는 발행자가 토픽을 발생하면 브로커가 이를 중개하고, 구독자는 브로커를 통해 관심 있는 토픽을 구독하는 것 이다.  발행자와 구독자가 직접 메시지를 주고 받지 않기 때문에 비동기 방식이면서, 메시지 큐 방식, 발행/구독 혹은 출판/가입 방식아라고도 한다.  
 
-(1)  
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_str.PNG) 
 
 Publisher는 Topic을 발행(publish) 하고, Subscriber는 Topic에 구독(subscribe)합니다. Broker는 이들을 중계하는 역할을 하며, 단일 Topic에 여러 Subscriber가 구독할 수 있기 때문에, 1:N 통신 구축에도 매우 유용하다.  
 
-(2)  
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_topic.PNG)  
 
 MQTT에서 Topic은 /를 사용해서 구성되기 때문에, 위와 같이 계층을 구성한다면, IOT 센서와 같은 데이터를 관리하기에 매우 용이하다.  
 
-(3)  
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_message_bus.PNG)  
 
 MQTT는 메시지 버스 시스템으로 MQTT 브로커가 메시지 버스를 만들고 발행자들로 받은 메시지를 여기에 흘려보내면, 버스에 붙은 애플리케이션들이 메시지를 읽어 간다. 따라서 구독자들은 자신이 원하는 토픽만을 선택하여 메시지를 전달 받을 수 있다.  
 
@@ -45,11 +45,11 @@ QoS는 발행자와 구독자를 모두 지정 가능하며, 이떄 발행자가
 - 가변 헤더
 - 페이로드
 
-(4)  
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_message_format.PNG)    
 
 고정 헤더  
 
-(5)
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_header.PNG)  
 
 가변 헤더 - 고정헤더와 페이로드 사이에 존재하며 각 기능에 따라 조금씩 달라짐
 
