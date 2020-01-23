@@ -28,3 +28,6 @@ QoS는 발행자와 구독자를 모두 지정 가능하며, 이떄 발행자가
 
 ![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/mqtt_message_format.PNG)    
 
+### 구독  
+- 단기 구독
+- 장기 구독
