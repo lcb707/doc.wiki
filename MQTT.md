@@ -15,8 +15,11 @@ Publisher는 Topic을 발행(publish) 하고, Subscriber는 Topic에 구독(subs
 QoS 는 Quality of Service의 약자로 MQTT 에서 발행/구독되는 메세지릐 신뢰성을 위해 제공되며, 이로 인해 반드시 전달되어야 하는 중요한 메시지에 대해 전달을 보장하고 있다.  
   
 - QoS 0 - 메세지는 한번만 전달되며, 전달이후의 수신과정을 체크하지 않는다.
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/Qos0.PNG) 
 - QoS 1 - 메세지는 한번 이상 전달되고, 핸드셰이킹 과정을 추적하나, 엄격하게 추적하지 않기 때문에 중복수신의 가능성이 있다. 
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/Qos1.PNG) 
 - QoS 2 - 메세지는 한번만 전달되고, 핸드셰이킹의 모든 과정을 체크한다. 
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/Qos2.PNG) 
  
 QoS는 발행자와 구독자를 모두 지정 가능하며, 이떄 발행자가 지정한 최대 QoS수준이 우선 시 된다.  
 
@@ -30,4 +33,6 @@ QoS는 발행자와 구독자를 모두 지정 가능하며, 이떄 발행자가
 
 ### 구독  
 - 단기 구독
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/transient1.PNG) 
 - 장기 구독
+![](https://github.com/lcb707/doc/blob/6d7d36b7409e17a7c0f49bd6ae154374e1f1b1bf/transient2.PNG) 
