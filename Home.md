@@ -635,26 +635,30 @@ MDN에서는 클로저를 다음과 같이 정의하고 있다.
 
 흔히 함수 내에서 함수를 정의하고 사용하면 클로저라고 한다. 하지만 대개는 정의한 함수를 리턴하고 사용은 바깥에서 하게된다.  
 ```javascript
-function Hello(name) {
-  this._name = name;
+let a = "1";
+function outer() {
+    let b = "2"
+    return function() {
+        let c = "3";
+        console.log(a, b, c);
+    }
+};
+
+let inner = outer();
+console.log(inner());
+```
+```javascript
+// 에러가 날 것 같은 상황
+// let inner = outer();
+// inner 변수를 풀어보면
+let inner = function() { 
+    let c = "3";
+    console.log(a, b, c);
 }
-
-Hello.prototype.say = function() {
-  console.log('Hello, ' + this._name);
-}
-
-var hello1 = new Hello('승민');
-var hello2 = new Hello('현섭');
-var hello3 = new Hello('유근');
-
-hello1.say(); // 'Hello, 승민'
-hello2.say(); // 'Hello, 현섭'
-hello3.say(); // 'Hello, 유근'
-hello1._name = 'anonymous';
-hello1.say(); // 'Hello, anonymous'
-
-//
-
+console.log(inner());
+// Uncaught ReferenceError: a is not defined...
+```
+```javascript
 function hello(name) {
   var _name = name;
   return function() {
@@ -675,12 +679,9 @@ hello1 = null;
 hello2 = null;
 hello3 = null;
 
-//
-var hello1 = function() {
-    console.log('Hello, ' + _name);
-    };
-//
-
+```
+#### 반복문 클로저
+```javascript
 var i;
 for (i = 0; i < 10; i++) {
   setTimeout(function() {
