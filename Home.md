@@ -855,24 +855,24 @@ https://joshua1988.github.io/web-development/javascript/promise-for-beginners/
 
 자료 구조는 데이터를 특정 방식으로 구성하고 저장함으로써 더 효율적으로 접근하고 수정할 수 있게 해줍니다. 간단히 말해, 자료 구조는 데이터 값들, 데이터 간의 관계, 그리고 데이터를 다룰 수 있는 함수와 작업의 모임입니다.  
 
-- 연결 리스트 - 연결 리스트는 각 데이터들을 포인터로 연결하여 관리하는 자료구조이다.
-![](https://github.com/lcb707/doc/blob/master/image/linked_list.PNG)
-- 이중 연결 리스트 - 단순 연결 리스트는 특정 노드의 왼쪽 노드를 알 방법이 없다 이를 보완해서 양쪽 방향을 가지는 연결 리스트를 이중 연결 리스트라고 한다
-![](https://github.com/lcb707/doc/blob/master/image/linked_list2.PNG)
+- 연결 리스트 - 연결 리스트는 각 데이터들을 포인터로 연결하여 관리하는 자료구조이다.  
+![](https://github.com/lcb707/doc/blob/master/image/linked_list.PNG)  
+- 이중 연결 리스트 - 단순 연결 리스트는 특정 노드의 왼쪽 노드를 알 방법이 없다 이를 보완해서 양쪽 방향을 가지는 연결 리스트를 이중 연결 리스트라고 한다  
+![](https://github.com/lcb707/doc/blob/master/image/linked_list2.PNG)  
 - 큐 - 큐는 한쪽 방향으로 데이터가 삽입되고 반대 방향으로 데이터가 삭제되는 구조이다.
-![](https://github.com/lcb707/doc/blob/master/image/queue.PNG)
+![](https://github.com/lcb707/doc/blob/master/image/queue.PNG)  
 - 스택 - 스택은 모든 요소들의 삽입과 삭제가 리스트의 한쪽 끝에서만 수행되는 제한 조건을 가지는 선형 자료 구조 이다.
-![](https://github.com/lcb707/doc/blob/master/image/stack.PNG)
-- 해시 테이블 - 해시테이블은 key와 value로 데이터를 저장하는 자료구조 중 하나이다.
-![](https://github.com/lcb707/doc/blob/master/image/hash.PNG)
+![](https://github.com/lcb707/doc/blob/master/image/stack.PNG)  
+- 해시 테이블 - 해시테이블은 key와 value로 데이터를 저장하는 자료구조 중 하나이다.   
+![](https://github.com/lcb707/doc/blob/master/image/hash.PNG)  
 - 트리 - 트리는 노드로 이루어진 자료 구조
-![](https://github.com/lcb707/doc/blob/master/image/tree.PNG)
-- 힙 - 완전 이진 트리의 일종으로 우선순위 큐를 위하여 만들어진 자료구조이다.
+![](https://github.com/lcb707/doc/blob/master/image/tree.PNG)  
+- 힙 - 완전 이진 트리의 일종으로 우선순위 큐를 위하여 만들어진 자료구조이다.  
 최대 힙  
-![](https://github.com/lcb707/doc/blob/master/image/max_hip.PNG)
+![](https://github.com/lcb707/doc/blob/master/image/max_hip.PNG)  
 최소 힙  
-![](https://github.com/lcb707/doc/blob/master/image/min_hip.PNG)
-- 우선순위 큐 - 큐에서 우선 순위를 갖는 요소부터 빠져나오는 구조
+![](https://github.com/lcb707/doc/blob/master/image/min_hip.PNG)  
+- 우선순위 큐 - 큐에서 우선 순위를 갖는 요소부터 빠져나오는 구조  
 
 - 트라이 -   문자열에서의 검색을 빠르게 해주는 자료구조
 ![](https://github.com/lcb707/doc/blob/master/image/trie.PNG)
