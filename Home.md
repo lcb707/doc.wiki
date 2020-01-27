@@ -629,6 +629,246 @@ var arr2 = arr.filter((v) => (v % 5 === 0))
 console.log(arr2)    // [15, 395, 400, 3000]
 ```
 
+### 클로저란?
+MDN에서는 클로저를 다음과 같이 정의하고 있다.  
+클로저는 독립적인 (자유) 변수를 가리키는 함수이다. 또는, 클로저 안에 정의된 함수는 만들어진 환경을 ‘기억한다’.  
+
+흔히 함수 내에서 함수를 정의하고 사용하면 클로저라고 한다. 하지만 대개는 정의한 함수를 리턴하고 사용은 바깥에서 하게된다.  
+```javascript
+function Hello(name) {
+  this._name = name;
+}
+
+Hello.prototype.say = function() {
+  console.log('Hello, ' + this._name);
+}
+
+var hello1 = new Hello('승민');
+var hello2 = new Hello('현섭');
+var hello3 = new Hello('유근');
+
+hello1.say(); // 'Hello, 승민'
+hello2.say(); // 'Hello, 현섭'
+hello3.say(); // 'Hello, 유근'
+hello1._name = 'anonymous';
+hello1.say(); // 'Hello, anonymous'
+
+//
+
+function hello(name) {
+  var _name = name;
+  return function() {
+    console.log('Hello, ' + _name);
+  };
+}
+
+var hello1 = hello('승민');
+var hello2 = hello('현섭');
+var hello3 = hello('유근');
+
+hello1(); // 'Hello, 승민'
+hello2(); // 'Hello, 현섭'
+hello3(); // 'Hello, 유근'
+
+// 여기서 메모리를 release 시키기 클로저의 참조를 제거해야 한다.
+hello1 = null;
+hello2 = null;
+hello3 = null;
+
+//
+var hello1 = function() {
+    console.log('Hello, ' + _name);
+    };
+//
+
+var i;
+for (i = 0; i < 10; i++) {
+  setTimeout(function() {
+    console.log(i);
+  }, 100);
+}
+
+var i;
+for (i = 0; i < 10; i++) {
+  (function(j) {
+    setTimeout(function() {
+      console.log(j);
+    }, 100);
+  })(i);
+}
+```
+https://hyunseob.github.io/2016/08/30/javascript-closure/  
+https://velog.io/@ki_blank/Javascript-%ED%81%B4%EB%A1%9C%EC%A0%80Closure  
+
+--- 
+### 재귀(Recursion)
+함수는 함수 안에서 자기 자신을 다시 호출하는 것을 재귀함수라고 한다.
+
+```javascript
+function factorial(x) {
+  if (x<0) return;   // 종료 조건
+  if (x===0) return 1; // 기반 조건 
+  return x * factorial(x-1); // 재귀
+}
+
+factorial(3);
+// 6
+```
+#### 재귀의 3가지 중요한 특성
+- 종료 조건 - 좋지 않은 입력 값이 들어왔을 때, 재귀가 계속하여 동작하는 것을 방지
+- 기반 조건(Base case, 기저 상태) - 재귀 함수를 멈춘다는 점을 감안하면, 기반 조건은 어쩌면 재귀의 종료조건과 비슷
+			       기반 조건은 재귀 함수의 목적     
+- 재귀 - 함수가 자기 자신을 호출
+
+```javascript
+var sports = { 
+	soccer : {step: {value : 11}, time: 90}, 
+	basketball : {member: 5, time: 48} 
+};
+
+ function showValues(sports) {
+	 var type, obj; 
+	 for(type in sports) {
+		 obj = sports[type];
+		 typeof obj === "object" ? showValues(obj) : console.log(type + " : " + obj); 
+	}
+ }
+
+ showValues(sports); 
+/*
+ * 실행 결과 *
+ value : 11
+ time : 90 
+ member : 5
+ time: 48 
+*/
+```
+### Promise
+프로미스는 자바스크립트 비동기 처리에 사용되는 객체입니다. 여기서 자바스크립트의 비동기 처리란 ‘특정 코드의 실행이 완료될 때까지 기다리지 않고 다음 코드를 먼저 수행하는 자바스크립트의 특성’을 의미합니다.
+
+#### 프로미스의 3가지 상태(states)
+- Pending(대기) : 비동기 처리 로직이 아직 완료되지 않은 상태
+```javascript
+new Promise(function (resolve, reject) {
+  // ...
+});
+new Promise() // 메서드를 호출하면 Pending(대기) 상태
+```
+- Fulfilled(이행) : 비동기 처리가 완료되어 프로미스가 결과 값을 반환해준 상태
+```javascript
+function getData() {
+  return new Promise(function (resolve, reject) {
+    var data = 100;
+    resolve(data);
+  });
+}
+
+// resolve()의 결과 값 data를 resolvedData로 받음
+getData().then(function (resolvedData) {
+  console.log(resolvedData); // 100
+});
+```
+then()을 이용하여 처리 결과 값을 받을 수 있습니다.
+
+- Rejected(실패) : 비동기 처리가 실패하거나 오류가 발생한 상태
+```javascript
+ function getData() {
+  return new Promise(function (resolve, reject) {
+    reject(new Error("Request is failed"));
+  });
+}
+
+// reject()의 결과 값 Error를 err에 받음
+getData().then().catch(function (err) {
+  console.log(err); // Error: Request is failed
+});
+```
+실패한 이유(실패 처리의 결과 값)를 catch()로 받을 수 있습니다.
+
+
+
+#### 여러 개의 프로미스 연결하기 (Promise Chaining)
+```javascript
+new Promise(function(resolve, reject){
+  setTimeout(function() {
+    resolve(1);
+  }, 2000);
+})
+.then(function(result) {
+  console.log(result); // 1
+  return result + 10;
+})
+.then(function(result) {
+  console.log(result); // 11
+  return result + 20;
+})
+.then(function(result) {
+  console.log(result); // 31
+});
+
+ 
+function getData() {
+  return new Promise(function (resolve, reject) {
+    reject('failed');
+  });
+}
+```
+#### 프로미스의 에러 처리 방법
+```javascript
+// 1. then()으로 에러를 처리하는 코드
+// then()의 두 번째 인자로는 감지하지 못하는 오류
+function getData() {
+  return new Promise(function (resolve, reject) {
+    resolve('hi');
+  });
+}
+
+getData().then(function (result) {
+  console.log(result);
+  throw new Error("Error in then()"); // Uncaught (in promise) Error: Error in then()
+}, function (err) {
+  console.log('then error : ', err);
+});
+
+
+// 2. catch()로 에러를 처리하는 코드
+// catch()로 오류를 감지하는 코드
+function getData() {
+  return new Promise(function (resolve, reject) {
+    resolve('hi');
+  });
+}
+
+getData().then(function (result) {
+  console.log(result); // hi
+  throw new Error("Error in then()");
+}).catch(function (err) {
+  console.log('then error : ', err); // then error :  Error: Error in then()
+});
+```
+따라서, 더 많은 예외 처리 상황을 위해 프로미스의 끝에 가급적 catch()를 사용하는 것이 좋다.
+
+https://joshua1988.github.io/web-development/javascript/promise-for-beginners/
+--
+### 자료 구조
+
+자료 구조는 데이터를 특정 방식으로 구성하고 저장함으로써 더 효율적으로 접근하고 수정할 수 있게 해줍니다. 간단히 말해, 자료 구조는 데이터 값들, 데이터 간의 관계, 그리고 데이터를 다룰 수 있는 함수와 작업의 모임입니다.  
+
+- 연결 리스트 - 연결 리스트는 각 데이터들을 포인터로 연결하여 관리하는 자료구조이다.
+- 이중 연결 리스트 - 단순 연결 리스트는 특정 노드의 왼쪽 노드를 알 방법이 없다 이를 보완해서 양쪽 방향을 가지는 연결 리스트를 이중 연결 리스트라고 한다
+- 큐 - 큐는 한쪽 방향으로 데이터가 삽입되고 반대 방향으로 데이터가 삭제되는 구조이다.
+- 스택 - 스택은 모든 요소들의 삽입과 삭제가 리스트의 한쪽 끝에서만 수행되는 제한 조건을 가지는 선형 자료 구조 이다.
+- 해시 테이블 - 해시테이블은 key와 value로 데이터를 저장하는 자료구조 중 하나이다.
+- 트리 - 트리는 노드로 이루어진 자료 구조
+- 힙 - 완전 이진 트리의 일종으로 우선순위 큐를 위하여 만들어진 자료구조이다.
+- 우선순위 큐 - 큐에서 우선 순위를 갖는 요소부터 빠져나오는 구조
+- 트라이 -   문자열에서의 검색을 빠르게 해주는 자료구조
+
+
+
+### 알고리즘
+알고리즘은 어떤 종류의 문제를 풀 수 있는 정확한 방법이며, 일련의 작업을 정확하게 정의해 놓은 규칙들입니다.  
+
 
 
 
