@@ -807,12 +807,7 @@ new Promise(function(resolve, reject){
   console.log(result); // 31
 });
 
- 
-function getData() {
-  return new Promise(function (resolve, reject) {
-    reject('failed');
-  });
-}
+
 ```
 #### 프로미스의 에러 처리 방법
 ```javascript
