@@ -15,8 +15,8 @@
 
 ### 2. Session / Cookie 방식
 
-![Session_Cookie](./authentication/Session_Cookie.png)  
-![](./authentication/Session_Cookie.png)
+![Session_Cookie](https://github.com/lcb707/doc/blob/master/authentication/Session_Cookie.png)  
+ 
 1. 사용자가 로그인을 한다.
 2. 서버에서는 계정정보를 읽어 사용자를 확인한 후, 사용자의 고유한 ID값을 부여하여 세션 저장소에 저장한 후, 이와 연결되는
 세션ID를 발행합니다.  
@@ -38,14 +38,14 @@
 
 JSON Web Token(JWT)은 인증에 필요한 정보들을 암호화시킨 토큰을 뜻한다.
 
-![JWT](./authentication/jwt.png)  
-![JWT](./authentication/jwt3.png)  
+![JWT](https://github.com/lcb707/doc/blob/master/authentication/jwt.png)  
+![JWT](https://github.com/lcb707/doc/blob/master/authentication/jwt3.png)  
 
 - Header : 정보를 암호화할 방식(alg), 타입(type) 등이 들어간다.
 - Payload : 서버에서 보낼 데이터. 일반적으로 유저의 고유 ID값, 유효기간이 들어간다.
 - Verify Signature :  Base64 방식으로 인코딩한 Header,payload 그리고 SECRET KEY를 더한 후 서명한다.
 
-![JWT](./authentication/jwt2.png)
+![JWT](https://github.com/lcb707/doc/blob/master/authentication/jwt2.png)
 1. 사용자가 로그인을 한다.
 2. 서버에서는 계정정보를 읽어 사용자를 확인 후, 사용자의 고유한 ID값을 부여한 후, 기타 정보와 함께 Payload에 넣습니다.
 3. JWT 토큰의 유효기간을 설정합니다.
@@ -70,7 +70,7 @@ JSON Web Token(JWT)은 인증에 필요한 정보들을 암호화시킨 토큰�
 
 ### 4. Refresh Token?
 Access Token(JWT)를 통한 인증 방식의 문제는 유효기간이 완료될 때 까지는 계속 사용히여 만일 제 3자에게 탈취당할 경우 보안에 취약하다. 이를 해결하기 위해 처음에 로그인을 완료했을 때 Access Token과 동시에 발급되는 Refresh Token은 긴 유효기간을 가지면서, Access Token이 만료됐을 때 새로 발급해주는 역활을 한다.
-![refresh_token](./authentication/refresh_token.png)
+![refresh_token](https://github.com/lcb707/doc/blob/master/authentication/refresh_token.png)
 
 1. 사용자가 ID , PW를 통해 로그인합니다.
 2. 서버에서는 회원 DB에서 값을 비교합니다(보통 PW는 일반적으로 암호화해서 들어갑니다)
@@ -109,13 +109,13 @@ OAuth 2.0의 인증 방식
 
 ### Authorization Code Grant Type 방식
 
-![outh](./authentication/outh.png)  
+![outh](https://github.com/lcb707/doc/blob/master/authentication/outh.png)  
 Resource Owner : User, 즉 일반 사용자 
 Client : 어플리케이션 서버
 Authorization Server : 권한을 관리하는 서버입니다. Access Token, Refresh Token을 발급, 재발급 해주는 역할
 Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) 의 자원을 관리하는 서버
 
-![outh](./authentication/Authorization_Code_Grant Type.png)
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Authorization_Code_Grant Type.png)
 1. Resource Owner(사용자)가 Client(우리 서버)에게 인증 요청을 합니다.
 2. Client는 Authorization Request를 통해 Resource Owner에게 인증할 수단(ex Facebook, Google 로그인 url)을 보냅니다.
 3. Resource Owner는 해당 Request를 통해 인증을 진행하고 인증을 완료했다는 신호로 Authorization Grant를 url에 실어 Client에게 보냅니다.
@@ -130,7 +130,7 @@ Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) �
 
 
 #### Implicit Grant 방식
-![outh](./authentication/Implicit_Grant.png)
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Implicit_Grant.png)
 1. 클라이언트가 파리미터러 클라이언트 ID, 리다이렉트 URI, 응답 타입을 code로 지정하여 권한 서버에 전달합니다. 정상적으로 인증이 되면 권한 코드 부여 코드를 클라이언트에게 보냅니다.
  - 응답 타입은 code, token 이 사용 가능합니다.
  - 응답 타입이 token 일 경우 암시적 승인 타입에 해당합니다.
@@ -139,21 +139,21 @@ Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) �
 4. 유효한 Access Token 기반으로 Resource Server와 통신합니다.
 
 #### Resource Owner Password Credentials Grant 방식
-![outh](./authentication/Resource_Owner_Password_Credentials_Grant.png)
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Resource_Owner_Password_Credentials_Grant.png)
 1. 인증을 진행합니다. 대부분 ID, Password를 통해서 자격 증명이 진행됩니다.
 2. 넘겨 받은 정보기반으로 권한 서버에 Access Token 정보를 요청합니다.
 3. Access Token 정보를 응답 받습니다. 이때 Refresh Token 정보도 넘겨 줄 수도 있습니다.
 4. Access Token 기반으로 Resource Server와 통신합니다.
 
 #### Client Credentials Grant Type 방식
-![outh](./authentication/Client_Credentials_Grant_Type.png)
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Client_Credentials_Grant_Type.png)
 1. Access Token 정보를 요청합니다.
 2. Access Token 정보를 응답합니다. 이때 Refresh Token 정보는 응답하지 않는 것을 권장합니다. 별다른 인증 절차가 없기 때문에 Refresh Token 까지 넘기지 않는 것이라고 생각합니다.
 3. Access Token 기반으로 Resource Server와 통신합니다.
 
 ### 6.SNS 로그인 (페이스북)
 SNS 로그인은 간단하게 봤을 때 OAuth2.0 + 서버 인증(세션/쿠키 , 토큰기반 인증)으로 구성된다.  
-![sns](./authentication/sns.png)
+![sns](https://github.com/lcb707/doc/blob/master/authentication/sns.png)
 1. 사용자(Resource Owner)가 서버에게 로그인을 요청합니다.
 2. 서버는 사용자에게 특정 쿼리들을 붙인 페이스북 로그인 URL을 사용자에게 보냅니다.
 3. 사용자는 해당 URL로 접근하여 로그인을 진행한 후 권한증서(code)를 담아 서버에게 보냅니다.
