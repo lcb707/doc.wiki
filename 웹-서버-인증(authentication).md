@@ -152,7 +152,7 @@ Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) �
 3. Access Token 기반으로 Resource Server와 통신합니다.
 
 ### 6.SNS 로그인 (페이스북)
-SNS 로그인은 간단하게 봤을 때 OAuth2.0 + 서버 인증(세션/쿠키 , 토큰기반 인증)으로 구성된다. 
+SNS 로그인은 간단하게 봤을 때 OAuth2.0 + 서버 인증(세션/쿠키 , 토큰기반 인증)으로 구성된다.  
 ![sns](./authentication/sns.png)
 1. 사용자(Resource Owner)가 서버에게 로그인을 요청합니다.
 2. 서버는 사용자에게 특정 쿼리들을 붙인 페이스북 로그인 URL을 사용자에게 보냅니다.
