@@ -109,13 +109,13 @@ OAuth 2.0의 인증 방식
 
 ### Authorization Code Grant Type 방식
 
-![outh](https://github.com/lcb707/doc/blob/master/authentication/outh.png)  
-Resource Owner : User, 즉 일반 사용자 
-Client : 어플리케이션 서버
-Authorization Server : 권한을 관리하는 서버입니다. Access Token, Refresh Token을 발급, 재발급 해주는 역할
-Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) 의 자원을 관리하는 서버
+![outh](https://github.com/lcb707/doc/blob/master/authentication/outh.png  ) 
+Resource Owner : User, 즉 일반 사용자  
+Client : 어플리케이션 서버  
+Authorization Server : 권한을 관리하는 서버입니다. Access Token, Refresh Token을 발급, 재발급 해주는 역할  
+Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) 의 자원을 관리하는 서버  
 
-![outh](https://github.com/lcb707/doc/blob/master/authentication/Authorization_Code_Grant Type.png)
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Authorization_Code_Grant_Type.png)
 1. Resource Owner(사용자)가 Client(우리 서버)에게 인증 요청을 합니다.
 2. Client는 Authorization Request를 통해 Resource Owner에게 인증할 수단(ex Facebook, Google 로그인 url)을 보냅니다.
 3. Resource Owner는 해당 Request를 통해 인증을 진행하고 인증을 완료했다는 신호로 Authorization Grant를 url에 실어 Client에게 보냅니다.
@@ -145,8 +145,8 @@ Resource Server : OAuth2.0을 관리하는 서버(Google, Facebook, Naver 등) �
 3. Access Token 정보를 응답 받습니다. 이때 Refresh Token 정보도 넘겨 줄 수도 있습니다.
 4. Access Token 기반으로 Resource Server와 통신합니다.
 
-#### Client Credentials Grant Type 방식
-![outh](https://github.com/lcb707/doc/blob/master/authentication/Client_Credentials_Grant_Type.png)
+#### Client Credentials Grant Type 방식  
+![outh](https://github.com/lcb707/doc/blob/master/authentication/Client_Credentials_Grant_Type.png)  
 1. Access Token 정보를 요청합니다.
 2. Access Token 정보를 응답합니다. 이때 Refresh Token 정보는 응답하지 않는 것을 권장합니다. 별다른 인증 절차가 없기 때문에 Refresh Token 까지 넘기지 않는 것이라고 생각합니다.
 3. Access Token 기반으로 Resource Server와 통신합니다.
