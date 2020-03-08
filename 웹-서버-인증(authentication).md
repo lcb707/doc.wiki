@@ -16,7 +16,7 @@
 ### 2. Session / Cookie 방식
 
 ![Session_Cookie](./authentication/Session_Cookie.png)  
-
+![](./authentication/Session_Cookie.png)
 1. 사용자가 로그인을 한다.
 2. 서버에서는 계정정보를 읽어 사용자를 확인한 후, 사용자의 고유한 ID값을 부여하여 세션 저장소에 저장한 후, 이와 연결되는
 세션ID를 발행합니다.  
