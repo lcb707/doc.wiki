@@ -365,9 +365,10 @@ npm install @type/<module-name>
 ```
 2. 엠비언트 모듈 types/example-lib.d.ts 에서 타이핑
 ```javascript
-declare module 'example-lib' { // 이 부분 'example-lib'과
+declare module 'example-lib' { // 이 부분 'example-lib'
   const exampleLib: boolean;
   export default exampleLib;
+}
 ```
 
 3. example1.ts에서 불러오기
