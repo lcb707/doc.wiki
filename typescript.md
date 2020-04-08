@@ -269,6 +269,7 @@ tsconfig.json
 }
 ```
 TypeScript 컴파일러는 @Reflect.metadata 데코레이터를 사용하여 design-time 타입 정보를 주입
+TypeScript는 데코레이터가 있는 선언에 대한 특정 타입의 메타 데이터를 방출하기 위한 지원을 포함하고 있다.  
 
 ``` javascript
 import "reflect-metadata";
