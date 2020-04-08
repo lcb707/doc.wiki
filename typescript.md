@@ -375,16 +375,17 @@ declare module 'example-lib' { // 이 부분 'example-lib'
 ```javascript
 import example from 'example-lib'; // 불러오는 'example-lib'이 일치해야함. 파일 이름이 중요한 것은 아님.
 ```
-
-4. 전역 객체 window 커스텀 타이핑
+### 전역
+1. 전역 객체 window 커스텀 타이핑
 ```javascript
 window.hello = 'a'
 const error = new Error('');
 error.code;
 ```
 
-이 코드를 TypeScript에서 사용하려고 할 때는, 타입에러가 발생한다. 해결을 위해서는 다음과 같이 한다.
-5. types/example-global.d.ts 파일 작성
+이 코드를 TypeScript에서 사용하려고 할 때는, 타입에러가 발생한다. 해결을 위해서는 다음과 같이 한다.  
+
+2. types/example-global.d.ts 파일 작성
 ```javascript
 export {} // global 객체를 확장하려는 경우, ambient 또는 external module을 사용해야 하는데,
 // ambient module을 사용할 수 없으므로,
