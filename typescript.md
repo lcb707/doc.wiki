@@ -63,6 +63,7 @@ class C {
 // g(): called
 // f(): called
 ```
+### 데코레이터 LIST
 
 - 클래스 데코레이터 (Class Decorators)
 - 메서드 데코레이터 (Method Decorators)
@@ -116,8 +117,14 @@ function enumerable(value: boolean) {
     };
 }
 ```
-@enumerable(false) 데코레이터는 데코레이터 팩토리 이다.   
+@enumerable(false) 데코레이터는 데코레이터 팩토리이다.   
 @enumerable(false) 데코레이터가 호출되면 프로퍼티 Descriptor의 enumerable 프로퍼티를 수정한다.  
+
+메서드 데코레이터의 표현식은 런타임에 다음 세 가지 인수와 함께 함수로 호출 된다.
+
+- 정적 멤버에 대한 클래스의 생성자 함수거나 인스턴스 멤버에 대한 클래스의 프로토타입
+- 멤버의 이름
+- 멤버의 프로퍼티 Descriptor
 
 ### 접근제어자 데코레이터 (Accessor Decorators)
 
@@ -143,6 +150,13 @@ function configurable(value: boolean) {
     };
 }
 ```
+ 단일 멤버에 대한 접근제어자 get과 set 모두 데코레이팅하는 것을 허용하지 않는다. 대신 멤버의 모든 데코레이터가 순서를 따라 첫 번째 접근제어자에게 적용되어야 한다.  
+ 
+접근제어자 데코레이터 표현식은 런타임시 다음 세 가지 인수와 함께 함수로 호출된다.
+
+- 정적 멤버에 대한 클래스의 생성자 함수나 인스턴스 멤버에 대한 클래스의 프로토타입
+- 멤버의 이름
+- 멤버에 프로퍼티 Descriptor
 
 ### 프로퍼티 데코레이터 (Property Decorators)
 
@@ -172,9 +186,16 @@ function getFormat(target: any, propertyKey: string) {
     return Reflect.getMetadata(formatMetadataKey, target, propertyKey);
 }
 ```
-@format("Hello, %s") 데코레이터는 데코레이터 팩토리입니다.  
-@format("Hello, %s")이 호출되면 reflect-metadata 라이브러리의 Reflect.metadata 함수를 사용하여 프로퍼티에 대한 메타 데이터 항목을 추가합니다.  
-getFormat를 호출하면 포맷에 대한 메타 데이터를 읽습니다.  
+@format("Hello, %s") 데코레이터는 데코레이터 팩토리.  
+@format("Hello, %s")이 호출되면 reflect-metadata 라이브러리의 Reflect.metadata 함수를 사용하여 프로퍼티에 대한 메타 데이터 항목을 추가.  
+getFormat를 호출하면 포맷에 대한 메타 데이터를 읽는다.  
+
+프로퍼티 데코레이터는 특정 이름의 프로퍼티가 클래스에 대해 선언되는 것을 관찰하는 데만 사용할 수 있다.  
+
+프로퍼티 데코레이터의 표현식은 런타임에 다음 두 가지 인수와 함께 함수로 호출 된다.
+
+- 정적 멤버에 대한 클래스의 생성자 함수 또는 인스턴스 멤버에 대한 클래스의 프로토타입
+- 멤버의 이름
 
 ### 매개변수 데코레이터 (Parameter Decorators)
 ``` javascript
@@ -220,6 +241,14 @@ function validate(target: any, propertyName: string, descriptor: TypedPropertyDe
 @required 데코레이터는 필요에 따라 매개변수를 표시하는 메타 데이터 항목을 추가합니다.  
 @validate 데코레이터는 기존 메서드을 호출하기 전에 기존의 greet 메서드를 validates 함수로 래핑합니다.  
 
+매개변수 데코레이터는 매개변수가 메서드에 선언되었음을 관찰하는 데만 사용할 수 있다.  
+
+매개변수 데코레이터의 표현식은 런타임에 다음 세 가지 인수와 함께 함수로 호출됩니다:
+
+- 정적 멤버에 대한 클래스의 생성자 함수 또는 인스턴스 멤버에 대한 클래스의 프로토타입
+- 멤버의 이름
+- 함수의 매개 변수 목록내에 매개 변수의 서수(순서가 있는) 인덱스
+
 ### 메타 데이터
 ```
 npm i reflect-metadata --save  
@@ -239,6 +268,7 @@ tsconfig.json
     }
 }
 ```
+TypeScript 컴파일러는 @Reflect.metadata 데코레이터를 사용하여 design-time 타입 정보를 주입
 
 ``` javascript
 import "reflect-metadata";
@@ -271,6 +301,8 @@ function validate<T>(target: any, propertyKey: string, descriptor: TypedProperty
         set(value);
     }
 }
+
+///////////////////////////////////////////////////////////////////////////////////////
 
 class Line {
     private _p0: Point;
